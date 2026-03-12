@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Berita Kini</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#" onclick="showHome();return false;">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect width="26" height="26" rx="6" fill="#2563EB"/><path d="M5 7h16M5 11.5h10M5 16h12M5 20.5h8" stroke="white" stroke-width="1.9" stroke-linecap="round"/></svg>
+      Berita Kini
+    </a>
+    <nav id="main-nav"></nav>
+  </div>
+</header>
+
+<div id="home-view">
+
+  <!-- HERO -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-label">Headline</div>
+      <div class="hero-box" id="hero-box">
+        <div style="min-height:220px;display:flex;align-items:center;justify-content:center;"><div class="sk" style="width:48px;height:48px;border-radius:50%;"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POPULAR -->
+  <section class="popular-section">
+    <div class="container">
+      <div class="sec-title">Berita Terpopuler</div>
+      <div id="pop-grid" class="pop-grid">
+        <div class="sk" style="height:88px;"></div>
+        <div class="sk" style="height:88px;"></div>
+        <div class="sk" style="height:88px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REKOMENDASI -->
+  <section class="reko-section">
+    <div class="container">
+      <div class="reko-topbar">
+        <div class="sec-title" style="margin-bottom:0;">Rekomendasi Untuk Anda</div>
+        <div class="reko-search">
+          <input type="text" placeholder="Cari disini..." id="search-input" oninput="handleSearch(this.value)" />
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="6" cy="6" r="4" stroke="#9CA3AF" stroke-width="1.5"/><path d="M9.5 9.5L12 12" stroke="#9CA3AF" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+      <div id="reko-grid" class="reko-grid">
+        <div class="sk" style="height:210px;"></div><div class="sk" style="height:210px;"></div>
+        <div class="sk" style="height:210px;"></div><div class="sk" style="height:210px;"></div>
+        <div class="sk" style="height:210px;"></div><div class="sk" style="height:210px;"></div>
+        <div class="sk" style="height:210px;"></div><div class="sk" style="height:210px;"></div>
+      </div>
+      <div class="pagi-wrap" id="pagi-wrap" style="display:none;">
+        <div class="pagi-info" id="pagi-info"></div>
+        <div class="pagi-btns" id="pagi-btns"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMO -->
+  <section class="promo-section">
+    <div class="container">
+      <div class="promo-box">
+        <div class="promo-text">
+          <div class="promo-title">Petualangan Edukatif bersama Malang Mbois City Tour!</div>
+          <div class="promo-sub">Petualangan Edukatif bersama Malang Mbois City Tour!</div>
+          <div class="promo-dots">
+            <button class="pdot on"></button><button class="pdot"></button><button class="pdot"></button>
+          </div>
+        </div>
+        <div class="promo-imgs">
+          <div class="pc"><div class="pc-img" style="width:88px;height:62px;">🏛️</div><div class="pc-tag">Musium Brawijaya</div></div>
+          <div class="pc pc-mid"><div class="pc-img" style="width:108px;height:78px;">🏘️</div><div class="pc-tag">Kayoetangan</div></div>
+          <div class="pc"><div class="pc-img" style="width:88px;height:62px;">🦒</div><div class="pc-tag">Kebun Binatang</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /home-view -->
+
+<!-- DETAIL -->
+<div id="detail-view">
+  <div class="detail-grid">
+    <div id="detail-main"></div>
+    <aside id="detail-aside"></aside>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="f-logo">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect width="26" height="26" rx="6" fill="#2563EB"/><path d="M5 7h16M5 11.5h10M5 16h12M5 20.5h8" stroke="white" stroke-width="1.9" stroke-linecap="round"/></svg>
+        Berita Kini
+      </div>
+      <div class="f-copy">© 2023 Berita Kini. All Rights Reserved.</div>
+      <div class="f-ikuti">Ikuti Kami</div>
+      <div class="social-row">
+        <div class="si"><svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg></div>
+        <div class="si"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="white"/></svg></div>
+        <div class="si"><svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></div>
+      </div>
+    </div>
+    <div>
+      <div class="f-head">Telusuri</div>
+      <ul class="f-links" id="footer-links"></ul>
+    </div>
+    <div>
+      <div class="f-head">Bantuan</div>
+      <ul class="f-links">
+        <li><a href="#">Kontak Kami</a></li>
+        <li><a href="#">Laporan Pembajakan</a></li>
+        <li><a href="#">Kebijakan</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-head">Berlangganan Berita Terbaru</div>
+      <div class="sub-row">
+        <input class="sub-inp" type="email" placeholder="Masukan email" />
+        <button class="sub-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2023 Berita Kini. All Rights Reserved.</div>
+</footer>
+
+   <script src="script.js"></script>
+</body>
+</html>
